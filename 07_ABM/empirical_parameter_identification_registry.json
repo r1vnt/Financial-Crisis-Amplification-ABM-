@@ -1,0 +1,114 @@
+{
+  "registry_version": "empirical_identification_v1",
+  "purpose": "Restrict empirical calibration to parameters identified by independent external targets.",
+  "target_set_without_companion_market_series": [
+    "secured_financing_contraction",
+    "aggregate_asset_contraction",
+    "leverage_contraction",
+    "equity_depletion"
+  ],
+  "validation_or_robustness_targets": [
+    "short_term_funding_contraction",
+    "z1_repo_liability_contraction",
+    "liability_contraction",
+    "dealer_net_financing_change",
+    "settlement_fails_increase",
+    "default_share"
+  ],
+  "identified_parameter_families": [
+    "funding_cost_sensitivity",
+    "leverage_limit_sensitivity",
+    "funding_withdrawal_response",
+    "liquidation_speed",
+    "balance_sheet_loss_severity"
+  ],
+  "objective_v1_candidate_controls": [
+    {
+      "parameter_name": "secured_funding_withdrawal_sensitivity",
+      "primary_identifying_target": "secured_financing_contraction",
+      "equation": "rollover_probability = base_probability * rollover_multiplier - edge_rollover_sensitivity * parameter * stress",
+      "lower": 0.25,
+      "central": 1.0,
+      "upper": 3.0,
+      "status": "screen_candidate"
+    },
+    {
+      "parameter_name": "target_leverage_adjustment_speed",
+      "primary_identifying_target": "leverage_contraction",
+      "equation": "max_leverage partial-adjustment speed is multiplied by parameter and capped at 1",
+      "lower": 0.25,
+      "central": 1.0,
+      "upper": 3.0,
+      "status": "screen_candidate"
+    },
+    {
+      "parameter_name": "forced_liquidation_intensity",
+      "primary_identifying_target": "aggregate_asset_contraction",
+      "equation": "forced_sale_value = shortfall * liquidation_sensitivity * parameter * crisis adjustment",
+      "lower": 0.25,
+      "central": 1.0,
+      "upper": 3.0,
+      "status": "screen_candidate"
+    },
+    {
+      "parameter_name": "equity_buffer_sensitivity",
+      "primary_identifying_target": "equity_depletion",
+      "equation": "solvency default if equity <= parameter * total_assets",
+      "lower": 0.0,
+      "central": 0.0,
+      "upper": 0.05,
+      "status": "screen_candidate"
+    }
+  ],
+  "not_identified_without_companion_market_series": [
+    "asset_specific_price_impact",
+    "fundamental_price_attraction",
+    "stabilising_demand",
+    "volatility_scaling",
+    "recovery_speed",
+    "cross_asset_contagion"
+  ],
+  "current_cuda_parameter_status": [
+    {
+      "parameter_name": "crisis_entry_return_scale",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Primarily asset-path scaling; current asset-market targets are supplied to CUDA and are not independent."
+    },
+    {
+      "parameter_name": "stressed_daily_return_scale",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Primarily volatility/asset-path scaling; requires independent companion market series."
+    },
+    {
+      "parameter_name": "mean_reversion_scale",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Recovery/fundamental attraction is not identified by funding and balance-sheet aggregates alone."
+    },
+    {
+      "parameter_name": "recovery_multiplier_scale",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Recovery speed requires independent market recovery evidence."
+    },
+    {
+      "parameter_name": "annual_fundamental_growth_scale",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Fundamental price attraction requires companion market evidence or literature calibration."
+    },
+    {
+      "parameter_name": "stabilising_participation_rate",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Stabilising demand is not separately identified by the minimum external funding/balance-sheet target set."
+    },
+    {
+      "parameter_name": "capacity_recovery_rate",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Recovery capacity is not identified without independent recovery targets."
+    },
+    {
+      "parameter_name": "reentry_sensitivity",
+      "status_without_companion_market_series": "fixed_or_robustness_only",
+      "reason": "Behavioural re-entry needs companion market or institution-level validation evidence."
+    }
+  ],
+  "calibration_rule": "Do not describe price-impact, recovery, volatility, stabilising-demand or behavioural parameters as empirically estimated unless independent companion market targets are added and pass the audit."
+}

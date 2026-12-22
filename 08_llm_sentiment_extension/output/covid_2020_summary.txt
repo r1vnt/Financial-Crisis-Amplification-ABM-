@@ -1,0 +1,10 @@
+Event: COVID-19 (March 2020 onset)
+Ticks: 9  Starting price: 100.00
+Final price, sentiment ON:  70.7421
+Final price, sentiment OFF: 100.0000
+Difference attributable to the sentiment channel: +29.2579 price units
+Peak drawdown, sentiment ON:  -29.2579%
+Peak drawdown, sentiment OFF: +0.0000%
+Mean |stress score|: 0.9778
+Max stress score: +1.0000 on 2020-03-09
+Min stress score: -1.0000 on 2020-03-13

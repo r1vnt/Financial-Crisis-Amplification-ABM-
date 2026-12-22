@@ -1,0 +1,15 @@
+{
+  "version": "2026-07-20-empirical-loss-v1",
+  "loss": "block_averaged_huber_smm",
+  "huber_delta": 1.0,
+  "failure_penalty": 1000000.0,
+  "invariant_penalty": 10000.0,
+  "block_weights": {
+    "asset_market": 0.30,
+    "timing_recovery": 0.25,
+    "balance_sheet_funding": 0.30,
+    "systemic_damage": 0.15
+  },
+  "normalisation": "Use empirical bootstrap standard error, interquartile range, or an explicit tolerance band. Zero scales are invalid.",
+  "selection_rule": "Report total loss, block losses and every target error. Do not select a candidate using only aggregate loss."
+}

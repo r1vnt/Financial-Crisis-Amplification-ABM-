@@ -1,0 +1,49 @@
+{
+  "version": "2026-07-26-fixed-network-recovery-calibration-v2",
+  "date_frozen": "2026-07-26",
+  "notes": "Regime-aligned GFC configuration. Acute empirical extrema are scored only inside their dated event window. Candidate selection continues through the first post-trough year so recovery plausibility is part of the official objective. The remaining recovery history is retained for robustness validation.",
+  "windows": {
+    "pre_crisis_baseline": {
+      "start": "2006-01-03",
+      "end": "2006-12-29",
+      "role": "baseline",
+      "description": "Approximately one trading year before sustained GFC stress."
+    },
+    "crisis_buildup": {
+      "start": "2007-01-01",
+      "end": "2008-09-12",
+      "role": "calibration",
+      "description": "Persistent stressed regime before the acute Lehman phase."
+    },
+    "acute_crisis": {
+      "start": "2008-09-15",
+      "end": "2009-03-09",
+      "role": "endpoint_calibration",
+      "description": "Lehman failure through the broad market trough check date. Each empirical target is scored at its own simulated raw-level minimum inside this window."
+    },
+    "early_recovery_evaluation": {
+      "start": "2009-03-10",
+      "end": "2010-03-09",
+      "role": "calibration_recovery_gate",
+      "description": "First post-trough year used by the official dynamic plausibility gate. Balance-sheet gaps must begin to close and realised leverage must retreat from its crisis peak."
+    },
+    "recovery": {
+      "start": "2009-03-10",
+      "end": "2011-12-30",
+      "role": "extended_recovery_validation",
+      "description": "Extended post-trough recovery retained for robustness checks, including the later euro-area stress recurrence."
+    },
+    "secondary_validation_inspected": {
+      "start": "2001-03-02",
+      "end": "2001-03-15",
+      "role": "secondary_validation",
+      "description": "Previously used ten-tick validation window; no longer pristine."
+    },
+    "untouched_validation_reserved": {
+      "start": "2020-02-24",
+      "end": "2020-04-30",
+      "role": "untouched_validation_reserved",
+      "description": "Reserved COVID stress window. Do not inspect simulation results until final validation."
+    }
+  }
+}

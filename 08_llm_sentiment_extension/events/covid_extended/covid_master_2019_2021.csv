@@ -1,0 +1,48 @@
+date,tick,event_summary,source_confidence
+2019-10-30,0,"Federal Reserve cuts its policy rate 25bp to 1.50-1.75%, the third consecutive cut of 2019, and signals a pause in the easing cycle.",well_documented
+2019-12-31,1,"Wuhan Municipal Health Commission notifies WHO of a cluster of pneumonia cases of unknown cause in Wuhan, China.",well_documented
+2020-01-09,2,"WHO announces that Chinese authorities have identified a novel coronavirus as the cause of the Wuhan pneumonia cluster.",well_documented
+2020-01-11,3,"China reports the first known death linked to the novel coronavirus, a 61-year-old man in Wuhan.",well_documented
+2020-01-15,4,"President Trump and Chinese Vice Premier Liu He sign the US-China ""Phase One"" trade deal, easing trade-war tensions against a buoyant pre-pandemic market backdrop.",well_documented
+2020-01-21,5,"The CDC confirms the first US case of the novel coronavirus, in Washington state.",well_documented
+2020-01-23,6,"Chinese authorities lock down Wuhan, a city of about 11 million people, to contain the outbreak.",well_documented
+2020-01-30,7,"WHO declares the coronavirus outbreak a Public Health Emergency of International Concern (PHEIC).",well_documented
+2020-01-31,8,"The US declares a public health emergency and restricts entry by foreign nationals who have recently visited China.",well_documented
+2020-02-19,9,"The S&P 500 and Dow close at record highs (S&P 500 at 3,386.15) just before the COVID-driven selloff begins.",well_documented
+2020-02-24,10,"Global equity markets sell off sharply as COVID-19 cases surge in Italy, Iran and South Korea; the Dow falls more than 1,000 points.",well_documented
+2020-02-28,11,"Wall Street posts its worst week since the 2008 financial crisis, with the Dow down 12.4% and the S&P 500 down 11.5% for the week on pandemic fears.",well_documented
+2020-03-02,12,"The Dow surges 1,294 points, its largest one-day point gain to date at that time, on hopes of coordinated G7 central bank stimulus.",well_documented
+2020-03-03,13,"The Federal Reserve makes an emergency inter-meeting rate cut of 50bp to 1.00-1.25%, its first such move since the 2008 financial crisis.",well_documented
+2020-03-09,14,"An oil price war between Saudi Arabia and Russia compounds COVID fears; the S&P 500 falls 7% at the open, triggering the first Level 1 circuit-breaker trading halt since 1997.",well_documented
+2020-03-11,15,"The World Health Organization officially declares COVID-19 a pandemic.",well_documented
+2020-03-12,16,"""Black Thursday"": US stocks fall nearly 10%, triggering a second circuit-breaker halt; the New York Fed announces it will inject $1.5 trillion into repo markets.",well_documented
+2020-03-13,17,"President Trump declares a national emergency over COVID-19, freeing up federal disaster-relief funding.",well_documented
+2020-03-15,18,"In an emergency Sunday announcement, the Federal Reserve cuts its policy rate to near zero (0-0.25%) and launches a $700bn quantitative easing program.",well_documented
+2020-03-16,19,"""Black Monday"": the Dow falls 12.9% (2,997 points), its worst single-day percentage drop since Black Monday 1987; a third circuit-breaker halt is triggered.",well_documented
+2020-03-17,20,"The Federal Reserve announces the Commercial Paper Funding Facility (CPFF) and Primary Dealer Credit Facility (PDCF) to support short-term funding markets.",well_documented
+2020-03-18,21,"The Fed establishes the Money Market Mutual Fund Liquidity Facility (MMLF); US stocks trigger a fourth circuit-breaker halt as selling continues.",well_documented
+2020-03-19,22,"California becomes the first US state to issue a mandatory stay-at-home order, covering nearly 40 million residents.",well_documented
+2020-03-23,23,"The Federal Reserve announces open-ended quantitative easing and new emergency lending facilities (PMCCF, SMCCF, TALF) to support corporate and consumer credit; the S&P 500 closes at its pandemic-era low.",well_documented
+2020-03-25,24,"The US Senate unanimously passes the $2.2 trillion CARES Act.",well_documented
+2020-03-27,25,"President Trump signs the CARES Act into law, the largest emergency relief package in US history.",well_documented
+2020-04-09,26,"The Federal Reserve announces up to $2.3 trillion in additional lending programs, including details of the Main Street Lending Program for small and mid-sized businesses.",well_documented
+2020-04-20,27,"WTI crude oil futures settle at -$37.63 a barrel, the first negative close in the contract's history, amid collapsed pandemic demand and a shortage of storage capacity.",well_documented
+2020-04-29,28,"Positive early trial data on Gilead's remdesivir COVID-19 treatment boosts global stock markets.",reasonably_documented
+2020-05-08,29,"The April US jobs report shows unemployment spiking to 14.7% with 20.5 million jobs lost, the worst reading since the Great Depression era.",well_documented
+2020-05-12,30,"The Federal Reserve begins purchasing corporate bond ETFs under the Secondary Market Corporate Credit Facility.",well_documented
+2020-06-15,31,"The Fed announces it will begin buying individual corporate bonds, expanding the Secondary Market Corporate Credit Facility beyond ETFs.",well_documented
+2020-08-27,32,"Fed Chair Jerome Powell announces a new ""average inflation targeting"" monetary policy framework at the (virtual) Jackson Hole symposium.",well_documented
+2020-09-16,33,"The Federal Reserve signals it expects to hold its policy rate near zero through at least 2023 under its new framework.",well_documented
+2020-11-09,34,"Pfizer and BioNTech announce their COVID-19 vaccine candidate is more than 90% effective in preventing infection, triggering a global stock market rally.",well_documented
+2020-11-16,35,"Moderna announces its COVID-19 vaccine candidate is 94.5% effective in early trial results.",well_documented
+2020-11-24,36,"The Dow Jones Industrial Average closes above 30,000 for the first time, buoyed by vaccine optimism and the start of the US presidential transition.",well_documented
+2020-12-11,37,"The FDA issues the first Emergency Use Authorization for a COVID-19 vaccine, developed by Pfizer-BioNTech.",well_documented
+2020-12-27,38,"President Trump signs a $900 billion COVID-19 relief package, the second major US stimulus bill.",well_documented
+2021-01-14,39,"President-elect Joe Biden unveils his proposed $1.9 trillion ""American Rescue Plan"" COVID relief package.",well_documented
+2021-03-11,40,"President Biden signs the $1.9 trillion American Rescue Plan Act into law.",well_documented
+2021-06-16,41,"The Fed's June FOMC ""dot plot"" signals policymakers now expect earlier interest rate hikes, a hawkish shift markets read as the start of taper discussions.",reasonably_documented
+2021-07-19,42,"The Dow falls about 725 points (2.1%), its worst day since October 2020, as Delta-variant fears raise concern about the pace of economic recovery.",well_documented
+2021-08-27,43,"Fed Chair Powell's Jackson Hole speech signals the Fed could begin tapering asset purchases before year-end, while stressing that rate hikes are not imminent.",well_documented
+2021-11-03,44,"The Federal Reserve formally announces it will begin tapering its $120bn-per-month asset purchases later in November.",well_documented
+2021-11-26,45,"WHO designates the newly identified B.1.1.529 variant ""Omicron"" a Variant of Concern; global stock markets sell off sharply on renewed pandemic fears.",well_documented
+2021-12-15,46,"The Federal Reserve announces it will double the pace of tapering and signals three interest rate hikes in 2022 in response to persistent inflation.",well_documented

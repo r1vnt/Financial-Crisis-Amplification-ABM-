@@ -1,0 +1,31 @@
+{
+  "_provenance": "Recorded from a one-off comparison run testing the gross rollover-flow diagnostic (runner.rollover_funding's rolled_repo_value/rolled_interbank_value outputs, added 2026-08-02) against the existing repo_stock/interbank_stock proxy, scored against each event's real observed transaction-volume/value series via 07_ABM/26_run_external_dissertation_validation.py's scoring logic. Not reproduced live in this file -- these are the same numbers reported in the Results chapter's Stock-Versus-Flow Measurement Test subsection.",
+  "note": "Lower NRMSE = closer magnitude fit. All four comparisons: flow NRMSE > stock NRMSE (flow diagnostic does not outperform the existing stock proxy).",
+  "comparisons": [
+    {
+      "label": "Euro-area EONIA volume",
+      "event": "euro_area",
+      "stock_nrmse": 0.3991, "flow_nrmse": 0.4047,
+      "stock_r": -0.259, "flow_r": -0.044
+    },
+    {
+      "label": "Repo-2019 SOFR volume",
+      "event": "repo_2019",
+      "stock_nrmse": 0.4442, "flow_nrmse": 0.4646,
+      "stock_r": 0.447, "flow_r": 0.087
+    },
+    {
+      "label": "Repo-2019 tri-party value",
+      "event": "repo_2019",
+      "stock_nrmse": 0.2848, "flow_nrmse": 0.3007,
+      "stock_r": -0.014, "flow_r": 0.195
+    },
+    {
+      "label": "COVID euro volume",
+      "event": "covid",
+      "stock_nrmse": 0.5450, "flow_nrmse": 0.7999,
+      "stock_r": -0.010, "flow_r": -0.298
+    }
+  ],
+  "conclusion": "Flow measure has higher NRMSE in all four comparisons. Correlation improves in two cases but deteriorates in the other two, including a large deterioration for the COVID series. Stock proxy retained; flow diagnostic not adopted."
+}

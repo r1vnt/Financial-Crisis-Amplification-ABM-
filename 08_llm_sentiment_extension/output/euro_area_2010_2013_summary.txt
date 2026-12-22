@@ -1,0 +1,10 @@
+Event: Euro-area sovereign funding stress (2010-2013)
+Ticks: 15  Starting price: 100.00
+Final price, sentiment ON:  107.0362
+Final price, sentiment OFF: 100.0000
+Difference attributable to the sentiment channel: -7.0362 price units
+Peak drawdown, sentiment ON:  -4.4918%
+Peak drawdown, sentiment OFF: +0.0000%
+Mean |stress score|: 0.7467
+Max stress score: +0.9000 on 2011-11-09
+Min stress score: -1.0000 on 2012-03-09

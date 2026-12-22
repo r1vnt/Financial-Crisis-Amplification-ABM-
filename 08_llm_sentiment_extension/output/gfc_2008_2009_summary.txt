@@ -1,0 +1,10 @@
+Event: Global Financial Crisis (2008-2009)
+Ticks: 12  Starting price: 100.00
+Final price, sentiment ON:  86.8638
+Final price, sentiment OFF: 100.0000
+Difference attributable to the sentiment channel: +13.1362 price units
+Peak drawdown, sentiment ON:  -20.4325%
+Peak drawdown, sentiment OFF: +0.0000%
+Mean |stress score|: 0.9333
+Max stress score: +1.0000 on 2008-09-15
+Min stress score: -1.0000 on 2008-10-03

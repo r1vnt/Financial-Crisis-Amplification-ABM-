@@ -1,0 +1,13 @@
+# Licensed data: this repo has a remote, never commit it
+00_inputs/
+01_data/
+02_figures/
+*.xlsx
+*.sqlite
+08_llm_sentiment_extension/local_models/
+.venv*/
+__pycache__/
+*.pyc
+.cache/
+.pytest_*/
+.runtime_cache/

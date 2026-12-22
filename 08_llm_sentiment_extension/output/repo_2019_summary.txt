@@ -1,0 +1,10 @@
+Event: September 2019 US repo disruption
+Ticks: 9  Starting price: 100.00
+Final price, sentiment ON:  104.2564
+Final price, sentiment OFF: 100.0000
+Difference attributable to the sentiment channel: -4.2564 price units
+Peak drawdown, sentiment ON:  -7.8597%
+Peak drawdown, sentiment OFF: +0.0000%
+Mean |stress score|: 0.5222
+Max stress score: +1.0000 on 2019-09-17
+Min stress score: -0.5000 on 2019-09-18

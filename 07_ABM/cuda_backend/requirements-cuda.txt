@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.13.0+cu130
+pandas==3.0.3
+numpy==2.5.1
+scipy==1.18.0
+pyarrow==25.0.0
+pytest==9.1.1
+cma==4.4.4
+matplotlib==3.11.1

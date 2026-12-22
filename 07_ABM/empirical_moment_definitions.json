@@ -1,0 +1,70 @@
+{
+  "version": "empirical_moment_definitions_v1",
+  "date_frozen": "2026-07-20",
+  "return_convention": {
+    "asset_drawdowns": "arithmetic price relatives",
+    "realised_volatility": "log returns",
+    "safe_minus_risky": "arithmetic total return difference"
+  },
+  "volatility": {
+    "window_trading_days": 20,
+    "minimum_price_observations": 21,
+    "annualisation_factor": 252,
+    "standard_deviation": "population"
+  },
+  "drawdown": {
+    "definition": "minimum price divided by running peak minus one",
+    "running_peak": true,
+    "fixed_pre_crisis_baseline": false
+  },
+  "risky_asset_basket": {
+    "definition": "equal-weighted basket of non-safe representative assets available in the CUDA asset list",
+    "safe_asset_excluded": true
+  },
+  "correlation_change": {
+    "returns": "log returns",
+    "baseline_mask": "pre_crisis_baseline window in empirical_calibration_windows.json",
+    "crisis_mask": "acute_crisis window in empirical_calibration_windows.json",
+    "statistic": "mean off-diagonal return correlation in crisis minus baseline"
+  },
+  "timing": {
+    "time_to_trough": "one-based trading tick index of equal-weighted risky-basket trough",
+    "recovery_ratio": "(P_trough_plus_h - P_trough) / (P_initial - P_trough)",
+    "recovery_horizons_trading_days": [60, 120, 252],
+    "minimum_post_trough_observations_for_252d": 252
+  },
+  "balance_sheet": {
+    "aggregate_leverage": "ratio of aggregate total assets to aggregate equity",
+    "asset_contraction": "minimum aggregate assets divided by initial aggregate assets minus one",
+    "funding_contraction": "minimum funding divided by initial funding minus one",
+    "equity_depletion": "one minus minimum aggregate equity divided by initial aggregate equity",
+    "z1_table": "Federal Reserve Financial Accounts L.130 Security Brokers and Dealers level series, non-seasonally-adjusted amounts outstanding",
+    "z1_codes": {
+      "FL664090005": "total financial assets",
+      "FL664190005": "total liabilities",
+      "FL662151003": "security repurchase agreements, liability",
+      "FL664123005": "loans, liability",
+      "FL663181105": "equity and investment fund shares, liability"
+    },
+    "z1_frequency_rule": "compare quarterly or crisis-window ABM aggregates; do not interpolate Z.1 targets to artificial daily observations",
+    "z1_vintage_rule": "record the Z.1 release vintage; latest revised historical series is acceptable for ex-post dissertation calibration when stated"
+  },
+  "funding": {
+    "short_term_funding": "repo borrowing plus interbank borrowing plus wholesale funding",
+    "secured_financing": "repo borrowing",
+    "nyfed_primary_dealer_secured_financing": "pre-crisis weekly median to acute-crisis weekly minimum; selected series must represent dealer funding received, not reverse repo or financing supplied",
+    "nyfed_frequency_rule": "preserve weekly frequency and audit reporting-period breaks rather than automatically splicing across structural changes",
+    "double_counting_rule": "NY Fed secured financing is primary; related Z.1 repo liabilities are validation/robustness unless explicitly reweighted"
+  },
+  "defaults_and_distress": {
+    "default_share": "validation-only unless an empirical institution population is matched",
+    "severe_distress_share": "agents defaulted or equity/assets below 2 percent",
+    "defaulted_agents": "remain in aggregate series with their post-default state"
+  },
+  "coverage_rules": {
+    "target_name_set": "set(cuda_moment_names) must equal set(included_empirical_target_names)",
+    "target_order": "name mapping controls order; silent positional matching is forbidden",
+    "missing_window": "fail immediately when selected compiled dates cannot support a target",
+    "validation_only": "computable validation targets may exist but are excluded unless included_in_loss is true"
+  }
+}

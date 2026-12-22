@@ -1,0 +1,30 @@
+{
+  "_provenance": "Post-search full-window validation of the rejected balance_sheet_v12_covid_policy extension: 16 disjoint validation seeds (2001-2016), full COVID window including dates after the 8-seed/44-candidate development search's 30 September 2020 cutoff. Recorded from that validation run (matches the Results chapter's Table 24 and the parameter registry's calibrated_rejected_dev_overfit status), not reproduced live in this file.",
+  "candidate": {
+    "development_seeds": [3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008],
+    "candidates_evaluated": 44,
+    "development_cutoff": "2020-09-30",
+    "calibrated_parameters": {
+      "policy_expansion_intensity": 0.008948,
+      "policy_loss_guarantee_coverage": 0.416455,
+      "policy_support_decay_speed": 0.030234
+    },
+    "validation_seeds": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016],
+    "registry_status": "calibrated_rejected_dev_overfit"
+  },
+  "metrics": {
+    "covid_mean_magnitude_fit_pct":  {"v11_policy_off": 15.910, "calibrated_v12": 18.839},
+    "mean_primary_correlation":      {"v11_policy_off": 0.186,  "calibrated_v12": 0.004},
+    "funding_rate_correlation":      {"v11_policy_off": 0.783,  "calibrated_v12": -0.121},
+    "crisis_recall_pct":             {"v11_policy_off": 84.38,  "calibrated_v12": 79.69},
+    "crisis_precision_pct":          {"v11_policy_off": 11.54,  "calibrated_v12": 10.97},
+    "crisis_f1_pct":                 {"v11_policy_off": 20.30,  "calibrated_v12": 19.28},
+    "formal_event_gate":             {"v11_policy_off": "Fail", "calibrated_v12": "Fail"}
+  },
+  "isolation_check": {
+    "note": "Date gate confirmed working: rejection is an empirical-generalisation failure, not a software isolation failure.",
+    "euro_area_repo_2019_vs_baseline": "identical to floating-point precision",
+    "gfc_isolation_max_difference": 1e-15
+  },
+  "conclusion": "Rejected: funding-rate correlation targeted by the mechanism reverses sign (+0.783 -> -0.121) on held-out validation despite a modest gain in mean magnitude fit. Mean primary correlation, crisis recall, precision and F1 all deteriorate too. calibrated_rejected_dev_overfit; live defaults remain inert."
+}

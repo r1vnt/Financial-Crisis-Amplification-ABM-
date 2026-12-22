@@ -1,0 +1,64 @@
+# Requirements for the full empirical-to-ABM pipeline (main.py and everything
+# it orchestrates: 03_funding_stress_index, 04_connectedness_model_DBY,
+# 05_HMM_regime_detection, 06_Stress_To_Constraint_Mapping, 07_ABM including
+# both the CPU ABM scripts and cuda_backend/).
+#
+# Versions below were read directly from the project's own installed
+# environments (pip dist-info metadata), not guessed:
+#   - CPU path installed and verified in:      .venv
+#   - CUDA path installed and verified in:     .venv-cuda314 (confirmed
+#     working with torch.cuda.is_available() == True this session)
+#
+# Install order:
+#   1. Install this file's shared section.
+#   2. Then install exactly ONE of the two PyTorch blocks below, matching
+#      whether you have an NVIDIA CUDA 13.0-compatible GPU available.
+
+# ---------------------------------------------------------------------------
+# Shared, backend-agnostic dependencies
+# ---------------------------------------------------------------------------
+numpy==2.5.1
+pandas==3.0.3
+pyarrow==25.0.0
+scipy==1.18.0
+matplotlib==3.11.1
+networkx==3.6.1
+joblib==1.5.3
+hmmlearn==0.3.3
+scikit-learn==1.9.0          # hmmlearn's own dependency; pinned for reproducibility
+cma==4.4.4                   # CMA-ES driver used by the calibration entry points
+pytest==9.1.1                # regression suite (63 passed, 1 skipped as of commit cf755af)
+
+# ---------------------------------------------------------------------------
+# PyTorch -- choose ONE of the two options below
+# ---------------------------------------------------------------------------
+
+# Option A: CPU-only (no GPU required; runs the CPU ABM scripts, e.g.
+# 07_ABM/02_initialise_agents.py through 11_freeze_provisional_baseline.py,
+# and the CPU side of the 23_check_objective_v1_cpu_cuda_parity.py check).
+torch==2.13.0
+
+# Option B: NVIDIA CUDA 13.0 GPU acceleration (required for
+# 07_ABM/17_run_empirical_cuda_calibration.py, cuda_backend/, and the
+# 26_run_external_dissertation_validation.py workflow used throughout the
+# Results, Analysis and Evaluation chapter). Comment out "torch==2.13.0"
+# above and uncomment the two lines below instead.
+# --extra-index-url https://download.pytorch.org/whl/cu130
+# torch==2.13.0+cu130
+
+# ---------------------------------------------------------------------------
+# NOT independently verified on this machine -- see note below
+# ---------------------------------------------------------------------------
+# The following packages are imported directly by the empirical-pipeline
+# stages (03_funding_stress_index, 04_connectedness_model_DBY,
+# 05_HMM_regime_detection, 06_Stress_To_Constraint_Mapping) but were not
+# found installed in any Python environment currently inspectable on this
+# machine, so no verified version pin is available. Versions below are
+# unpinned floors, not confirmed-working exact versions; test the empirical
+# pipeline stages after installing before relying on them.
+numba
+polars
+bottleneck
+python-igraph                # import name is "igraph"; the PyPI package
+                              # literally named "igraph" is a different,
+                              # unrelated package -- do not install that one.

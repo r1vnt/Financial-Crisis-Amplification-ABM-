@@ -1,0 +1,39 @@
+{
+  "_provenance": "Recorded from the actual grid-search and held-out validation runs performed 2026-08-04/05 (multi-hour CUDA runs, not reproduced live). These are the same numbers reported in BALANCE_SHEET_V11_AI_RESULTS.md, the Results chapter, and the ai_sentiment_sensitivity row of 07_ABM/empirical_parameter_registry.csv.",
+  "dev_grid_seeds": [3001, 3002, 3003, 3004],
+  "dev_grid": [
+    {"sensitivity": 0.00, "nrmse": 0.7995, "mean_magnitude_fit_pct": 55.90},
+    {"sensitivity": 0.10, "nrmse": 0.7442, "mean_magnitude_fit_pct": 60.00},
+    {"sensitivity": 0.20, "nrmse": 0.7362, "mean_magnitude_fit_pct": 57.74},
+    {"sensitivity": 0.30, "nrmse": 0.6896, "mean_magnitude_fit_pct": 60.97},
+    {"sensitivity": 0.40, "nrmse": 0.6725, "mean_magnitude_fit_pct": 61.07, "note": "dev-grid optimum"},
+    {"sensitivity": 0.50, "nrmse": 0.7026, "mean_magnitude_fit_pct": 58.82}
+  ],
+  "held_out_validation_seeds": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016],
+  "held_out_validation": {
+    "sensitivity_0.00": {"nrmse": 0.6384, "mean_magnitude_fit_pct": 64.44},
+    "sensitivity_0.40": {"nrmse": 0.5243, "mean_magnitude_fit_pct": 67.97},
+    "held_out_nrmse_improvement_pct": 17.88
+  },
+  "held_out_per_target_magnitude_fit_pct": {
+    "leverage_contraction":          {"sensitivity_0.00": 37.22, "sensitivity_0.40": 48.39, "change_pp": 11.2},
+    "equity_depletion":               {"sensitivity_0.00": 45.66, "sensitivity_0.40": 48.06, "change_pp": 2.4},
+    "aggregate_asset_contraction":    {"sensitivity_0.00": 84.40, "sensitivity_0.40": 85.52, "change_pp": 1.1},
+    "secured_financing_contraction":  {"sensitivity_0.00": 90.48, "sensitivity_0.40": 89.90, "change_pp": -0.58}
+  },
+  "cross_event_transfer_pct_change_under_sensitivity_0.40": {
+    "note": "GFC-fixed sensitivity=0.40 applied unmodified to each event's own real sentiment series; 16 seeds each; none adopted.",
+    "euro_area": {"sensitivity_0.00": 67.38, "sensitivity_0.40": 66.57, "change_pp": -0.81},
+    "repo_2019": {"sensitivity_0.00": 67.67, "sensitivity_0.40": 67.81, "change_pp": 0.14},
+    "covid":     {"sensitivity_0.00": 15.91, "sensitivity_0.40": 15.80, "change_pp": -0.11}
+  },
+  "live_mechanism_verification": {
+    "note": "Checked before accepting the cross-event null result at face value, to rule out a silent wiring bug.",
+    "daily_signal_mean_abs_range": [0.25, 0.47],
+    "daily_signal_nonzero_tick_share_pct_range": [72, 99],
+    "raw_diagnostic_relative_difference_range": [4e-4, 2e-3],
+    "gpu_float_noise_floor_relative": 1e-16
+  },
+  "accepted_value": 0.40,
+  "registry_status": "calibrated_validated_grid_search"
+}

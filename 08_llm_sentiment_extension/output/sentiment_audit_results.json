@@ -1,0 +1,18 @@
+{
+  "_provenance": "The 73.4/16.5/10.1% GFC sign-correctness split is a manual hand-audit result (one analyst reviewing all 79 events against independently known real-world event impact), reported in BALANCE_SHEET_V11_AI_RESULTS.md and README.md -- it is not the output of a script and no per-event audit CSV was retained. The integer counts below are back-calculated from those reported percentages (73.4% of 79 = 57.99 -> 58, 16.5% of 79 = 13.04 -> 13, 10.1% of 79 = 7.98 -> 8; 58+13+8=79 exactly), not independently re-sourced. Corpus sizes (79/48/18/47) are verified directly by counting rows in each events/*_master_*.csv file.",
+  "gfc_audit": {
+    "total_events": 79,
+    "date_range": ["2006-06-29", "2011-11-21"],
+    "categories": [
+      {"label": "Clearly correct sign", "pct": 73.4, "count": 58},
+      {"label": "Debatable", "pct": 16.5, "count": 13},
+      {"label": "Wrong sign", "pct": 10.1, "count": 8}
+    ]
+  },
+  "external_corpora_not_independently_audited": [
+    {"label": "Euro-area", "total_events": 48},
+    {"label": "repo_2019", "total_events": 18},
+    {"label": "COVID", "total_events": 47}
+  ],
+  "note": "Cross-event transfer check (Results chapter, sec:sentiment_results) uses the three external corpora; their sentiment scores were not hand-audited to the GFC standard, so that check is indicative rather than fully audited."
+}
